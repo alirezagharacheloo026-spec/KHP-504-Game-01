@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Word Quest | KHP Vocabulary Challenge</title>
+<style>
+:root{--navy:#101c35;--blue:#284c78;--gold:#e7b85c;--cream:#f7f4ed;--ink:#17243a;--muted:#6d7890;--green:#287a61;--red:#b64b4b}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 10%,#34547d 0,transparent 35%),linear-gradient(135deg,#0d1830,#1d3152 60%,#111d36);font-family:Arial,Helvetica,sans-serif;color:var(--ink);display:flex;align-items:center;justify-content:center;padding:22px}
+.shell{width:min(900px,100%);background:var(--cream);border-radius:24px;overflow:hidden;box-shadow:0 24px 70px #0006;border:1px solid #ffffff50}
+.top{background:var(--navy);color:white;padding:22px 30px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-size:13px;letter-spacing:3px;color:var(--gold);font-weight:800}.tag{font-size:12px;color:#d4deed;border:1px solid #53627a;padding:7px 12px;border-radius:20px}
+main{padding:clamp(22px,5vw,46px)}h1{font-size:clamp(28px,5vw,42px);margin:8px 0;color:var(--navy)}.sub{color:var(--muted);line-height:1.6}
+.wordrow{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}.word{background:#e8e4d9;border:1px solid #d6cfbf;border-radius:12px;padding:10px 15px;font-weight:800;color:#263b59}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px 0}.infobox{background:white;border:1px solid #e4dfd4;border-radius:14px;padding:14px}.infobox b{display:block;color:var(--blue);font-size:19px;margin-bottom:4px}.infobox span{font-size:12px;color:var(--muted)}
+button{border:0;border-radius:12px;padding:14px 22px;background:var(--blue);color:white;font-weight:800;font-size:15px;cursor:pointer;transition:.2s}button:hover{transform:translateY(-2px);background:#1b365d}button:disabled{opacity:.5;cursor:not-allowed;transform:none}.primary{background:var(--gold);color:#18243a}.primary:hover{background:#d9a83f}
+.notice{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.5}
+.barline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.pill{padding:9px 13px;border-radius:30px;background:white;border:1px solid #e2ddcf;font-weight:800;font-size:13px}.timer{color:#a33e3e}.progress{height:8px;background:#e2ded4;border-radius:20px;overflow:hidden;margin-bottom:25px}.progress span{height:100%;display:block;background:linear-gradient(90deg,#284c78,#e7b85c);width:0;transition:width .3s}
+.card{background:white;border:1px solid #e5e0d6;border-radius:18px;padding:clamp(20px,4vw,30px);box-shadow:0 8px 22px #17243a0c}.kind{font-size:11px;letter-spacing:2px;color:#a47a2c;font-weight:900;text-transform:uppercase}.qtext{font-size:clamp(19px,3vw,24px);line-height:1.45;margin:13px 0 22px;font-weight:750}.options{display:grid;grid-template-columns:1fr 1fr;gap:11px}.opt{background:#f8f7f3;color:var(--ink);border:1px solid #ded9ce;text-align:left;min-height:55px;line-height:1.35}.opt:hover{background:#edf1f6;border-color:#7890ad}.opt.selected{background:#e6edf6;border:2px solid var(--blue)}.opt.correct{background:#e4f2eb;border:2px solid var(--green)}.opt.wrong{background:#fae9e7;border:2px solid var(--red)}
+.footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px}.feedback{font-size:13px;font-weight:700;min-height:18px}.hidden{display:none!important}.result{text-align:center}.score{font-size:56px;font-weight:900;color:var(--blue);margin:15px}.resultbox{display:inline-block;background:white;border:1px solid #e4dfd4;border-radius:16px;padding:18px 28px;margin:15px 0}
+@media(max-width:600px){.top{padding:18px}.info{grid-template-columns:1fr}.options{grid-template-columns:1fr}.footer{align-items:stretch;flex-direction:column}.footer button{width:100%}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top"><div><div class="brand">KHP • WORD QUEST</div><div style="font-size:12px;color:#d6deea;margin-top:5px">Vocabulary challenge</div></div><div class="tag">15+ • ENGLISH</div></header>
+<main>
+<section id="intro">
+<div class="brand" style="color:#a47a2c">THINK • CHOOSE • WIN</div>
+<h1>Three Words. One Challenge.</h1>
+<p class="sub">A quick vocabulary challenge on <b>meaning, definitions and context</b>. Read carefully: some choices are deliberately close.</p>
+<div class="wordrow"><span class="word">QUOTE</span><span class="word">VERSE</span><span class="word">MORALITY</span></div>
+<div class="info"><div class="infobox"><b>6:30</b><span>Total time</span></div><div class="infobox"><b>15</b><span>Questions</span></div><div class="infobox"><b>2 attempts</b><span>Maximum entries on this browser</span></div></div>
+<button class="primary" id="startBtn">START CHALLENGE →</button>
+<p class="notice" id="attemptNote"></p>
+<p class="notice">Your attempt limit is saved in this browser on this device. It is a simple classroom limit, not a secure online lock.</p>
+</section>
+<section id="game" class="hidden">
+<div class="barline"><span class="pill" id="counter">QUESTION 1 / 15</span><span class="pill timer" id="timer">06:30</span><span class="pill" id="points">0 points</span></div>
+<div class="progress"><span id="progress"></span></div>
+<div class="card"><div class="kind" id="kind">MEANING</div><div class="qtext" id="question"></div><div class="options" id="options"></div></div>
+<div class="footer"><div class="feedback" id="feedback"></div><button id="nextBtn" disabled>NEXT QUESTION →</button></div>
+</section>
+<section id="result" class="hidden result">
+<div class="brand" style="color:#a47a2c">CHALLENGE COMPLETE</div><h1 id="resultTitle">Well played!</h1><p class="sub">Here is your final result.</p>
+<div class="resultbox"><div class="score" id="score">0/15</div><b id="percent">0%</b><p class="sub" id="resultText"></p></div>
+<p class="sub" id="attemptsLeft"></p>
+<button class="primary" onclick="location.reload()">BACK TO START</button>
+</section>
+</main></div>
+<script>
+const questions=[
+{type:"Meaning",q:"Which phrase is closest in meaning to “quote” as a verb?",a:["To repeat someone’s exact words","To write a poem","To explain a moral lesson","To divide a text into lines"],c:0},
+{type:"Definition",q:"A quote is…",a:["a short passage or statement repeated from a text or speaker","the rhythm pattern of a song","a rule about right and wrong","a chapter in a novel"],c:0},
+{type:"Fill in the blank",q:"The teacher asked Maya to ______ a sentence from the article to support her opinion.",a:["quote","verse","morality","invent"],c:0},
+{type:"Meaning",q:"What does “verse” usually refer to in poetry?",a:["A line or a group of lines in a poem","A person’s opinion","A moral decision","A sentence copied from a speech"],c:0},
+{type:"Definition",q:"Which definition best describes a verse?",a:["A section of a poem or song, often arranged in lines","A list of characters in a story","A statement of scientific fact","A judgement about someone’s behaviour"],c:0},
+{type:"Fill in the blank",q:"The final ______ of the poem describes the arrival of spring.",a:["verse","quote","morality","headline"],c:0},
+{type:"Meaning",q:"“Morality” is most closely connected with…",a:["ideas about what is right and wrong","the sound and rhythm of poetry","the exact words of another person","the length of a paragraph"],c:0},
+{type:"Definition",q:"Morality can be defined as…",a:["principles and beliefs about right and wrong behaviour","the words of a poem arranged in lines","a sentence taken from a book","a method of telling time"],c:0},
+{type:"Fill in the blank",q:"The story raises questions about honesty, responsibility and ______.",a:["morality","verse","quote","grammar"],c:0},
+{type:"Meaning",q:"Which sentence uses “quote” correctly?",a:["She quoted a famous writer during her presentation.","She quoted the poem into three verses.","His quote was full of morality rules.","The song has four quotes."],c:0},
+{type:"Definition",q:"A “quotation” is…",a:["the exact words taken from what someone said or wrote","a poem’s repeated sound pattern","a personal rule for behaving well","the title of a chapter"],c:0},
+{type:"Fill in the blank",q:"In the song, the first ______ tells the story, while the chorus is repeated.",a:["verse","morality","quote","quotation mark"],c:0},
+{type:"Meaning",q:"A person’s sense of morality may influence…",a:["the decisions they make about right and wrong","how many verses a poem contains","how accurately they copy a quote","the number of pages in a book"],c:0},
+{type:"Choose the best definition",q:"If a speaker says, “To quote the author…”, what are they about to do?",a:["Repeat the author’s words","Describe the author’s personality","Write a new verse","Judge the author’s morality"],c:0},
+{type:"Fill in the blank",q:"The novel explores whether people always follow their own ______ when making difficult choices.",a:["morality","verse","quote","punctuation"],c:0}
+];
+// Shuffle answer positions independently so the correct answer is not always A.
+for(const q of questions){const correct=q.a[q.c];q.a.sort(()=>Math.random()-.5);q.c=q.a.indexOf(correct)}
+let order=questions.map((_,i)=>i).sort(()=>Math.random()-.5),index=0,score=0,remaining=390,chosen=false,locked=false,tick;
+const usedKey="khp_wordquest_used_v1",maxAttempts=2;
+let used=Number(localStorage.getItem(usedKey)||0);
+const $=id=>document.getElementById(id);
+function updateIntro(){used=Number(localStorage.getItem(usedKey)||0);$("attemptNote").textContent=used>=maxAttempts?"The two available attempts have been used on this browser.":"Attempts used: "+used+" / "+maxAttempts+". You have "+(maxAttempts-used)+" attempt(s) left."; $("startBtn").disabled=used>=maxAttempts}
+updateIntro();
+$("startBtn").onclick=()=>{used=Number(localStorage.getItem(usedKey)||0);if(used>=maxAttempts)return;used++;localStorage.setItem(usedKey,used);$("intro").classList.add("hidden");$("game").classList.remove("hidden");showQuestion();tick=setInterval(()=>{remaining--;renderTime();if(remaining<=0)finish(true)},1000)};
+function renderTime(){$("timer").textContent=String(Math.floor(remaining/60)).padStart(2,"0")+":"+String(remaining%60).padStart(2,"0");if(remaining<=60)$("timer").style.background="#fae9e7"}
+function showQuestion(){chosen=false;locked=false;const q=questions[order[index]];$("counter").textContent=`QUESTION ${index+1} / ${questions.length}`;$("points").textContent=score+" points";$("progress").style.width=(index/questions.length*100)+"%";$("kind").textContent=q.type;$("question").textContent=q.q;$("options").innerHTML="";$("feedback").textContent="";$("nextBtn").disabled=true;$("nextBtn").textContent=index===questions.length-1?"SEE MY RESULT →":"NEXT QUESTION →";
+q.a.forEach((a,i)=>{const b=document.createElement("button");b.className="opt";b.textContent=String.fromCharCode(65+i)+".  "+a;b.onclick=()=>choose(i,b);$("options").appendChild(b)})}
+function choose(i,btn){if(chosen||locked)return;chosen=true;locked=true;const q=questions[order[index]],buttons=[...document.querySelectorAll(".opt")];buttons.forEach((b,j)=>{b.disabled=true;if(j===q.c)b.classList.add("correct")});if(i===q.c){score++;$("feedback").textContent="Correct! +1 point";$("feedback").style.color="var(--green)"}else{btn.classList.add("wrong");$("feedback").textContent="Not quite. Correct answer: "+q.a[q.c];$("feedback").style.color="var(--red)"}$("points").textContent=score+" points";$("nextBtn").disabled=false}
+$("nextBtn").onclick=()=>{if(!chosen)return;index++;if(index>=questions.length)finish(false);else showQuestion()};
+function finish(timeUp){clearInterval(tick);$("game").classList.add("hidden");$("result").classList.remove("hidden");$("progress").style.width="100%";$("score").textContent=score+"/15";const p=Math.round(score/15*100);$("percent").textContent=p+"%";$("resultTitle").textContent=timeUp?"Time is up!":"Well played!";$("resultText").textContent=p>=80?"Excellent vocabulary work.":p>=60?"Good effort. Review the definitions and try to improve.":"Keep practising — checking the examples will help."; $("attemptsLeft").textContent="Attempts used: "+used+" / "+maxAttempts+(used<maxAttempts?" • You have one more attempt available.":" • No attempts remaining.");}
+renderTime();
+</script>
+</body></html>
